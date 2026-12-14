@@ -2,7 +2,9 @@
 
 > Free satellite images + weather forecast → which fields need attention this week → a short voice message for each smallholder farmer, in their own language.
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Claude](https://img.shields.io/badge/LLM-Claude-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![tests](https://github.com/ibru8171/ai-crop-stress-advisor/actions/workflows/tests.yml/badge.svg)](https://github.com/ibru8171/ai-crop-stress-advisor/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Claude](https://img.shields.io/badge/LLM-Claude-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+![🛰️ Crop Stress Advisor screenshot](docs/screenshot.png)
 
 ## The problem it solves
 

@@ -3,6 +3,7 @@ import os
 from datetime import date
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -75,9 +76,20 @@ with g1:
     curve = pd.DataFrame({"day": range(0, max(a.das, 1) + 1)})
     curve["healthy crop"] = [expected_ndvi(crop, d) for d in curve["day"]]
     obs["day"] = [(d - sow).days for d in obs["date"]]
-    chart = curve.merge(obs[["day", "ndvi"]].rename(columns={"ndvi": "this field"}), on="day", how="left")
+    long = pd.concat([
+        curve.rename(columns={"healthy crop": "ndvi"}).assign(series="healthy crop"),
+        obs.loc[obs["day"] >= 0, ["day", "ndvi"]].assign(series="this field"),
+    ])
     st.markdown("**Greenness (NDVI): this field vs a healthy crop of the same age**")
-    st.line_chart(chart.set_index("day"))
+    colors = alt.Scale(domain=["healthy crop", "this field"], range=["#9bbcf2", "#d1495b"])
+    base = alt.Chart(long).encode(
+        x=alt.X("day:Q", title="days after sowing"),
+        y=alt.Y("ndvi:Q", title="NDVI", scale=alt.Scale(domain=[0, 1])),
+        color=alt.Color("series:N", scale=colors, legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["series", "day", alt.Tooltip("ndvi:Q", format=".2f")],
+    )
+    st.altair_chart(base.mark_line(strokeWidth=2.5) + base.transform_filter(
+        alt.datum.series == "this field").mark_point(filled=True, size=45))
 with g2:
     st.markdown(f"**Weather** ({weather.source}): rain and crop water use, mm/day")
     w = weather.daily.copy()
