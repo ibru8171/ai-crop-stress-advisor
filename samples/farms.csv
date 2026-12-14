@@ -1,0 +1,7 @@
+plot_id,farmer,lat,lon,crop,sowing_date,language,area_acres
+PB-01,Gurpreet,30.9,75.85,wheat,2026-10-05,Hindi,4.0
+TN-02,Selvi,10.79,79.14,rice,2026-10-20,Tamil,2.5
+KE-03,Wanjiru,-0.42,36.95,maize,2026-10-15,Swahili,1.5
+MX-04,Rosa,20.67,-103.35,maize,2026-10-30,Spanish,3.0
+MH-05,Sunil,19.88,75.34,cotton,2026-09-15,Marathi,5.0
+UP-06,Ramesh,26.85,80.95,sugarcane,2026-07-17,Hindi,2.0

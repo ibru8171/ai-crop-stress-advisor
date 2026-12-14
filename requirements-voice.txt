@@ -1,0 +1,2 @@
+# Optional: spoken voice notes
+gTTS>=2.5
