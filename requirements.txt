@@ -1,5 +1,5 @@
 anthropic>=2.20
 pydantic>=2.7
-streamlit>=1.40
+streamlit>=1.50
 pandas>=2.0
 numpy>=1.26
